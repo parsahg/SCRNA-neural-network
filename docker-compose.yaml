@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # Main pipeline service
+  pipeline:
+    build: .
+    container_name: scrna-pipeline
+    volumes:
+      # Mount data directories for persistence
+      - ./data:/app/data
+      # Mount configs to allow changes without rebuild
+      - ./configs:/app/configs
+      # Mount source for development (optional)
+      - ./src:/app/src
+    environment:
+      - PYTHONPATH=/app/src
+      - PYTHONUNBUFFERED=1
+      # GPU support (uncomment if you have NVIDIA GPU)
+      # - NVIDIA_VISIBLE_DEVICES=all
+    command: python scripts/run_pipeline.py --config configs/default.yaml --time-key day
+    # For GPU support:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # Interactive dashboard (Streamlit)
+  dashboard:
+    build: .
+    container_name: scrna-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+      - ./app:/app/app
+      - ./configs:/app/configs
+    environment:
+      - PYTHONPATH=/app/src
+    command: streamlit run app/streamlit_app.py --server.port=8501 --server.address=0.0.0.0
+    # Uncomment for GPU:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # Jupyter notebook service (optional - for development)
+  notebook:
+    build: .
+    container_name: scrna-notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+      - ./notebooks:/app/notebooks
+      - ./configs:/app/configs
+    environment:
+      - PYTHONPATH=/app/src
+    command: jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token=''

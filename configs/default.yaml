@@ -1,0 +1,36 @@
+dataset_name: schiebinger19
+random_seed: 42
+
+# Big-data controls
+backed_mode: true          # memory-map the h5ad instead of loading fully
+use_sparse: true
+max_cells_per_timepoint: 3000
+max_total_cells: 10000
+preprocessing:
+  n_top_genes: 2000
+  n_pca_components: 50
+  normalize_target_sum: 10000.0
+
+diffusion_map:
+  n_neighbors: 15
+  n_components: 10
+  diffusion_time: 1.0
+  approximate: true        # use pynndescent + Nystrom instead of exact eigensolve
+  nystrom_sample_size: 5000
+
+optimal_transport:
+  epsilon: 0.05             # entropic regularization strength
+  max_iterations: 500
+  convergence_tol: 1.0e-6
+  backend: moscot           # 'pot' for small-data exact Sinkhorn, 'moscot' for GPU low-rank
+  rank: 100                 # low-rank OT rank, only used when backend is moscot
+  device: cpu
+
+neural_sde:
+  hidden_dim: 64
+  n_layers: 3
+  learning_rate: 0.001
+  n_epochs: 200
+  batch_size: 128
+  solver: euler
+  device: gpu

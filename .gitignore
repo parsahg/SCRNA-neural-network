@@ -1,0 +1,67 @@
+# Virtual environments
+.SCRNA_venv/
+.venv/
+venv/
+ENV/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Data files (CRITICAL - don't commit large files!)
+data/raw/
+data/processed/
+*.h5ad
+*.h5
+*.pt
+*.pkl
+*.npz
+*.parquet
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+*.cover
+.hypothesis/
+
+# Logs
+logs/
+*.log
+
+# Secrets
+.env
+*.pem
+*.key
+*.crt
+
+# Docker
+.dockerignore
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+*.tmp
+*.temp
